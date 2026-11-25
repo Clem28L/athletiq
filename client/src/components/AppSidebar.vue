@@ -1,10 +1,12 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import { useRoute } from "vue-router";
-import { Activity, Backpack, ClipboardList, Crosshair, LayoutDashboard, Menu, Salad, X } from "@lucide/vue";
+import { Backpack, ClipboardList, Crosshair, LayoutDashboard, Menu, Salad, X } from "@lucide/vue";
 import { user } from "@/stores/auth";
 
 const route = useRoute();
+// Use the same mark as the browser tab icon.
+const logoUrl = process.env.BASE_URL + "athletiq-logo.svg";
 const mobileOpen = ref(false);
 const isAthlete = computed(() => user.value?.role === "athlete");
 const isExpert = computed(() => user.value?.role === "expert");
@@ -68,7 +70,7 @@ function destination(path) {
     @keydown.esc="mobileOpen = false"
   >
     <RouterLink to="/" class="sidebar-logo" aria-label="AthletiQ" @click="mobileOpen = false">
-      <span class="logo-icon"><Activity :size="23" aria-hidden="true" /></span>
+      <img :src="logoUrl" class="logo-icon" width="40" height="40" alt="" />
       <span class="sidebar-label">AthletiQ</span>
     </RouterLink>
 
@@ -113,14 +115,10 @@ function destination(path) {
 }
 
 .logo-icon {
-  display: grid;
+  display: block;
   width: 40px;
   height: 40px;
   flex: none;
-  place-items: center;
-  border-radius: 4px;
-  background: var(--primary);
-  color: #fff;
 }
 
 .sidebar-nav {
