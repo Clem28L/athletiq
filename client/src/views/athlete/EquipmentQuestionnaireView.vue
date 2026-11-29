@@ -22,7 +22,7 @@ const submitting = ref(false);
 const submitError = ref("");
 let loadId = 0;
 
-// Question à afficher
+// Question to display
 const currentQuestion = computed(() => {
   if (!questionnaire.value) {
     return null;
@@ -31,7 +31,7 @@ const currentQuestion = computed(() => {
   return questionnaire.value.questions[questionIndex.value];
 });
 
-// Vérifie que la question a une réponse
+// Check that the question has an answer
 const canContinue = computed(() => {
   const question = currentQuestion.value;
   if (!question) {
@@ -41,7 +41,7 @@ const canContinue = computed(() => {
   return isAnswerComplete(question, answers.value[question.id_question]);
 });
 
-// Charge le questionnaire et prépare les réponses
+// Load the questionnaire and prepare the answers
 async function loadQuestionnaire() {
   const requestId = ++loadId;
   loading.value = true;
@@ -56,7 +56,7 @@ async function loadQuestionnaire() {
     const path = "/categories/" + category + "/questionnaire";
     const data = await equipmentRequest(path, "GET");
 
-    // Ignore une réponse d'une ancienne requête
+    // Ignore a response from an older request
     if (requestId !== loadId || !data) {
       return;
     }
@@ -67,7 +67,7 @@ async function loadQuestionnaire() {
 
     questionnaire.value = data;
   } catch {
-    // Retour à la grille si le questionnaire ne charge pas
+    // Return to the grid if the questionnaire cannot load
     if (requestId === loadId) {
       router.replace("/equipment");
     }
@@ -78,7 +78,7 @@ async function loadQuestionnaire() {
   }
 }
 
-// Change de question en gardant les réponses
+// Change the question and keep the answers
 async function moveQuestion(step) {
   questionIndex.value += step;
   await nextTick();
@@ -88,7 +88,7 @@ async function moveQuestion(step) {
   }
 }
 
-// Envoie les réponses quand l'athlète termine
+// Send the answers when the athlete finishes
 async function submitQuestionnaire() {
   if (submitting.value || !canContinue.value) {
     return;
@@ -129,10 +129,10 @@ async function submitQuestionnaire() {
   }
 }
 
-// Recharge si la catégorie change dans l'URL
+// Reload when the category in the URL changes
 watch(() => route.params.category, loadQuestionnaire, { immediate: true });
 
-// Retour à la connexion après déconnexion
+// Return to login after logout
 watch(isAuthenticated, (authenticated) => {
   if (!authenticated) {
     router.replace("/login");

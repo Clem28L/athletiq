@@ -21,10 +21,10 @@ exports.addOption = (req, res) => {
     SELECT ?, ?, q.id_question
     FROM questions q
     JOIN quizzes ON quizzes.id_quiz = q.id_quiz
-    WHERE q.id_question = ? AND quizzes.kind = 'educational'
+    WHERE q.id_question = ? AND quizzes.id_user = ? AND quizzes.kind = 'educational'
   `;
 
-  db.query(query, [text, isCorrectValue, questionId], (err, result) => {
+  db.query(query, [text, isCorrectValue, questionId, req.user.id_user], (err, result) => {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
@@ -60,10 +60,10 @@ exports.updateOption = (req, res) => {
     JOIN questions q ON q.id_question = o.id_question
     JOIN quizzes ON quizzes.id_quiz = q.id_quiz
     SET o.text = ?, o.is_correct = ?
-    WHERE o.id_option = ? AND quizzes.kind = 'educational'
+    WHERE o.id_option = ? AND quizzes.id_user = ? AND quizzes.kind = 'educational'
   `;
 
-  db.query(query, [text, isCorrectValue, optionId], (err, result) => {
+  db.query(query, [text, isCorrectValue, optionId, req.user.id_user], (err, result) => {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
@@ -84,10 +84,10 @@ exports.deleteOption = (req, res) => {
     DELETE o FROM options o
     JOIN questions q ON q.id_question = o.id_question
     JOIN quizzes ON quizzes.id_quiz = q.id_quiz
-    WHERE o.id_option = ? AND quizzes.kind = 'educational'
+    WHERE o.id_option = ? AND quizzes.id_user = ? AND quizzes.kind = 'educational'
   `;
 
-  db.query(query, [optionId], (err, result) => {
+  db.query(query, [optionId, req.user.id_user], (err, result) => {
     if (err) {
       return res.status(500).json({ error: err.message });
     }

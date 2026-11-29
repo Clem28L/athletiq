@@ -95,7 +95,6 @@ async function togglePublish(quiz) {
         body: JSON.stringify({
           title: quiz.title,
           description: quiz.description,
-          type: quiz.type,
           module: quiz.module,
           category: quiz.category,
           published: !quiz.published,

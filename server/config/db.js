@@ -1,7 +1,7 @@
 const mysql = require("mysql2");
 require("dotenv").config();
 const fs = require("fs");
-//Connexion a la bd
+//Connect to the database
 const db = mysql.createConnection({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,

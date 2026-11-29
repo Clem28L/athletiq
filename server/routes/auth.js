@@ -9,7 +9,7 @@ router.post("/register", authController.register);
 // POST /api/auth/login
 router.post("/login", authController.login);
 
-// GET /api/auth/me (protégé)
+// GET /api/auth/me (protected)
 router.get("/me", verifyToken, authController.me);
 
 module.exports = router;

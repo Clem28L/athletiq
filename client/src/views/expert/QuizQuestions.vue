@@ -289,7 +289,7 @@ function getAnswerLines(question) {
 
       let label = option.text;
       if (questionForm.type === "true_false") {
-        if (label.trim().toLowerCase() === "vrai") {
+        if (["true", "vrai"].includes(label.trim().toLowerCase())) {
           label = "True";
         } else {
           label = "False";

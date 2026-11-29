@@ -12,7 +12,7 @@ const athleteProfileRoutes = require("./routes/athleteProfile");
 require("dotenv").config();
 require("./config/db");
 
-//Création du serveur
+//Create the server
 const app = express();
 const port = process.env.PORT || 3000;
 //Middleware
@@ -28,7 +28,7 @@ app.use("/api/nutrition", nutritionRoutes);
 app.use("/api/athlete/profile", athleteProfileRoutes);
 app.use("/api", optionRoutes);
 
-//Démarrage
+//Start the server
 app.listen(port, () => {
   console.log("Serveur sur http://localhost:" + port);
 });

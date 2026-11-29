@@ -1,7 +1,7 @@
-// Requêtes au serveur pour les tuiles, les questions et les réponses.
+// Server requests for cards, questions and answers.
 import { logoutUser } from "@/stores/auth";
 
-// Appelle l'API Équipements avec le token
+// Call the Equipment API with the token
 export async function equipmentRequest(path, method, body) {
   const response = await fetch("http://localhost:3000/api/equipment" + path, {
     method,
@@ -12,7 +12,7 @@ export async function equipmentRequest(path, method, body) {
     body,
   });
 
-  // Session expirée
+  // Session expired
   if (response.status === 401) {
     logoutUser();
     return null;

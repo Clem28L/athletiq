@@ -27,7 +27,7 @@ const title = computed(() => {
   return titles[route.path.split("/")[1]] || "AthletiQ";
 });
 
-// Retour à l'accueil public après la déconnexion.
+// Return to the public home page after logout.
 function signOut() {
   logoutUser();
   router.replace("/");

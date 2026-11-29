@@ -3,7 +3,7 @@ const shoeSessions = ["easy", "long_run", "tempo", "speed", "race"];
 const shoeTerrains = ["gravel", "technical", "mud"];
 const packVolumes = { short: 3, medium: 6, long: 10, ultra: 15 };
 
-// Lit un nombre sans assimiler une donnée manquante à zéro.
+// Read a number without treating missing data as zero.
 function readNumber(value) {
   if (typeof value !== "number" && (typeof value !== "string" || value.trim() === "")) {
     return null;
@@ -17,7 +17,7 @@ function readNumber(value) {
   return number;
 }
 
-// Lit les listes stockées en JSON dans le catalogue.
+// Read lists stored as JSON in the catalogue.
 function readList(value) {
   if (Array.isArray(value)) {
     return value;
@@ -37,7 +37,7 @@ function readList(value) {
   return [];
 }
 
-// Classe le drop selon les plages du questionnaire.
+// Group shoe drop values using the questionnaire ranges.
 function getDropBand(drop) {
   if (drop <= 4) {
     return "low";
@@ -50,7 +50,7 @@ function getDropBand(drop) {
   return "high";
 }
 
-// Filtre la surface et classe les préférences de course.
+// Filter the surface and rank running preferences.
 function matchShoes(answers, attributes) {
   const surface = answers.surface;
   if (!shoeSurfaces.includes(surface) || attributes.surface !== surface) {
@@ -82,7 +82,7 @@ function matchShoes(answers, attributes) {
   return { score, distance: 0 };
 }
 
-// Applique les minimums puis préfère le volume adapté à la sortie.
+// Apply minimum values, then prefer the volume suited to the outing.
 function matchPacks(answers, attributes) {
   const minVolume = readNumber(answers.volume_min_l);
   const minHydration = readNumber(answers.hydration_min_l);
@@ -101,7 +101,7 @@ function matchPacks(answers, attributes) {
     return null;
   }
 
-  // Un carquois vendu à part n'entre pas dans le prix connu du sac.
+  // A pole holder sold separately is not included in the known pack price.
   if (answers.pole_carry === "required" && (!carriesPoles || needsAccessory)) {
     return null;
   }
@@ -127,7 +127,7 @@ function matchPacks(answers, attributes) {
   return { score, distance };
 }
 
-// Vérifie l'autonomie et la navigation, puis classe l'entraînement.
+// Check battery life and navigation, then rank training preferences.
 function matchWatches(answers, attributes) {
   const minHours = readNumber(answers.min_gps_hours);
   const hours = readNumber(attributes.gps_battery_hours);
@@ -154,7 +154,7 @@ function matchWatches(answers, attributes) {
   return { score, distance: 0 };
 }
 
-// Trouve une longueur fixe connue proche du repère.
+// Find a known fixed length close to the reference.
 function distanceToFixedLength(lengths, target) {
   let distance = Infinity;
 
@@ -177,7 +177,7 @@ function distanceToFixedLength(lengths, target) {
   return distance;
 }
 
-// Vérifie une plage de réglage réellement documentée.
+// Check a documented adjustment range.
 function fitsAdjustableLength(attributes, target) {
   let ranges = [[attributes.min_length_cm, attributes.max_length_cm]];
   if (attributes.adjustable_ranges_cm) {
@@ -199,7 +199,7 @@ function fitsAdjustableLength(attributes, target) {
   return false;
 }
 
-// Compare la longueur estimée et les options du bâton.
+// Compare the estimated length and pole options.
 function matchPoles(answers, attributes) {
   const height = readNumber(answers.runner_height_cm);
   const foldable = attributes.foldable === "true" || attributes.foldable === true;
@@ -208,7 +208,7 @@ function matchPoles(answers, attributes) {
     return null;
   }
 
-  // Le repère de longueur est une estimation, à confirmer à l'essai.
+  // The reference length is an estimate and needs to be checked when trying the poles.
   const target = Math.round(height * 0.7);
   let distance = null;
   if (attributes.length_type === "fixed") {
@@ -243,7 +243,7 @@ const matchByCategory = {
   trail_poles: matchPoles,
 };
 
-// Départage les produits à score égal de façon stable.
+// Break ties between products in a consistent order.
 function compareMatches(left, right) {
   if (left.score !== right.score) {
     return right.score - left.score;
@@ -260,7 +260,7 @@ function compareMatches(left, right) {
   return Number(left.product.id_equipment) - Number(right.product.id_equipment);
 }
 
-// Classe tous les produits compatibles.
+// Rank all matching products.
 function recommendEquipment(category, answers, products) {
   if (!answers || !Object.hasOwn(matchByCategory, category)) {
     return [];

@@ -16,7 +16,7 @@ const quizzes = computed(() => {
   return items.filter((quiz) => quiz.module === selectedModule.value).slice(0, 3);
 });
 
-// Charge les quiz et les résultats de l'expert.
+// Load the expert's quizzes and results.
 async function loadDashboard() {
   loading.value = true;
   error.value = "";

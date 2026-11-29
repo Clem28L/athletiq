@@ -17,7 +17,7 @@ let loadId = 0;
 const category = computed(() => categoryDetails[selection.value?.category]);
 const budget = computed(() => selection.value?.answers?.budget_max);
 
-// Charge la sélection enregistrée
+// Load the saved selection
 async function loadSelection(id) {
   const requestId = ++loadId;
   loading.value = true;
@@ -44,7 +44,7 @@ async function loadSelection(id) {
 
 watch(() => route.params.id, loadSelection, { immediate: true });
 
-// Retour à la connexion si la session expire
+// Return to login if the session expires
 watch(isAuthenticated, (authenticated) => {
   if (!authenticated) {
     router.replace("/login");

@@ -2,12 +2,12 @@ const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
 
-// Route de test simple
+// Simple test route
 router.get("/", (req, res) => {
   res.json({ status: "ok", message: "AthletiQ API is running" });
 });
 
-// Route de test DB
+// Database test route
 router.get("/db", (req, res) => {
   db.query("SELECT COUNT(*) AS total FROM users", (err, results) => {
     if (err) {

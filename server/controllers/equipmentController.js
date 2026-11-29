@@ -11,7 +11,7 @@ const {
 
 const categories = ["shoes", "trail_packs", "gps_watches", "trail_poles"];
 
-// Charge les catégories de l'utilisateur
+// Load the user's categories
 exports.getCategories = async (req, res) => {
   const userId = req.user.id_user;
   const connection = db.promise();
@@ -24,7 +24,7 @@ exports.getCategories = async (req, res) => {
       [userId],
     );
 
-    // Dernière soumission par catégorie
+    // Latest submission for each category
     const [submissions] = await connection.execute(
       `SELECT s.category, s.id_submission
        FROM equipment_submissions s
@@ -40,7 +40,7 @@ exports.getCategories = async (req, res) => {
 
     const items = [];
 
-    // Prépare les quatre tuiles
+    // Prepare the four cards
     for (const category of categories) {
       const status = statuses.find((item) => item.category === category);
       const submission = submissions.find((item) => item.category === category);
@@ -69,7 +69,7 @@ exports.getCategories = async (req, res) => {
   }
 };
 
-// Prépare les champs affichés dans le questionnaire
+// Prepare the fields shown in the questionnaire
 function prepareQuestion(question) {
   const result = {
     id_question: question.id_question,
@@ -78,7 +78,7 @@ function prepareQuestion(question) {
   };
 
   if (question.type_answer === "slider") {
-    // MySQL renvoie les décimaux sous forme de texte
+    // MySQL returns decimal values as text
     result.min_value = Number(question.min_value);
     result.max_value = Number(question.max_value);
     result.step_value = Number(question.step_value);
@@ -98,7 +98,7 @@ function prepareQuestion(question) {
   return result;
 }
 
-// Cherche le dernier questionnaire publié de la catégorie
+// Find the latest published questionnaire for the category
 async function findPublishedQuiz(connection, category) {
   const [quizzes] = await connection.execute(
     `SELECT id_quiz, title
@@ -113,7 +113,7 @@ async function findPublishedQuiz(connection, category) {
   return quizzes[0];
 }
 
-// Charge le questionnaire pour l'afficher
+// Load the questionnaire for display
 exports.getQuestionnaire = async (req, res) => {
   const category = req.params.category;
 
@@ -135,7 +135,7 @@ exports.getQuestionnaire = async (req, res) => {
       return res.status(404).json({ error: "Questionnaire not found." });
     }
 
-    // Garde l'ordre des questions et des options de la base
+    // Keep the question and option order from the database
     const publicQuestions = [];
     for (const question of questions) {
       publicQuestions.push(prepareQuestion(question));
@@ -153,7 +153,7 @@ exports.getQuestionnaire = async (req, res) => {
   }
 };
 
-// Calcule et enregistre la sélection après validation
+// Calculate and save the selection after validation
 exports.submitQuestionnaire = async (req, res) => {
   const category = req.params.category;
 
@@ -181,7 +181,7 @@ exports.submitQuestionnaire = async (req, res) => {
     const questions = await loadQuizQuestions(connection, quiz.id_quiz);
     const version = getQuizVersion(quiz.id_quiz, questions);
 
-    // Vérifie que le questionnaire est toujours le même
+    // Check that the questionnaire has not changed
     if (req.body.version !== version || questions.length === 0) {
       return res.status(409).json({ error: "The questionnaire has changed." });
     }
@@ -204,7 +204,7 @@ exports.submitQuestionnaire = async (req, res) => {
   }
 };
 
-// Rouvre la sélection du compte connecté
+// Reopen the selection for the logged-in account
 exports.getSubmission = async (req, res) => {
   const submissionId = Number(req.params.id);
   if (!Number.isSafeInteger(submissionId) || submissionId < 1) {
@@ -234,7 +234,7 @@ exports.getSubmission = async (req, res) => {
 
     let products;
     if (!fullSelection) {
-      // Recalcule les anciennes sélections limitées à cinq produits
+      // Recalculate older selections limited to five products
       const catalogue = await loadCatalogue(connection, submission.category, answers.budget_max);
       products = recommendEquipment(submission.category, answers, catalogue);
     } else {
@@ -257,7 +257,7 @@ exports.getSubmission = async (req, res) => {
   }
 };
 
-// Charge les caractéristiques et les offres du produit
+// Load the product details and offers
 exports.getProduct = async (req, res) => {
   const productId = Number(req.params.id);
   if (!Number.isSafeInteger(productId) || productId < 1) {
@@ -277,7 +277,7 @@ exports.getProduct = async (req, res) => {
   }
 };
 
-// Enregistre la possession d'un équipement
+// Save equipment ownership
 exports.saveStatus = async (req, res) => {
   const category = req.params.category;
 
@@ -293,7 +293,7 @@ exports.saveStatus = async (req, res) => {
   const value = Number(hasEquipment);
 
   try {
-    // Insère ou actualise le choix
+    // Insert or update the choice
     await db.promise().execute(
       `INSERT INTO user_equipment_status (id_user, category, has_equipment, updated_at)
        VALUES (?, ?, ?, CURRENT_TIMESTAMP)

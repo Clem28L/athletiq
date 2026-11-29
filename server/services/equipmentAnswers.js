@@ -1,4 +1,4 @@
-// Vérifie les bornes et le pas du curseur
+// Check the slider limits and step
 function isAllowedSliderValue(question, value) {
   if (!Number.isFinite(value)) {
     return false;
@@ -16,7 +16,7 @@ function isAllowedSliderValue(question, value) {
   return Math.abs(steps - Math.round(steps)) < 0.000001;
 }
 
-// Convertit l'option choisie en valeur de critère
+// Convert the selected option into a criterion value
 function getChoiceValue(question, settings, answer) {
   if (!Array.isArray(answer) || answer.length !== 1) {
     return null;
@@ -35,7 +35,7 @@ function getChoiceValue(question, settings, answer) {
   return optionMap[option.id_option];
 }
 
-// Vérifie les réponses et les classe par critère
+// Check answers and organise them by criterion
 function normalizeEquipmentAnswers(questions, answers) {
   if (Object.keys(answers).length !== questions.length) {
     return null;

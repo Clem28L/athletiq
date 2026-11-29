@@ -38,12 +38,12 @@ export function prepareQuestionData(form) {
     const trueIsCorrect = answers.boolean === "true";
 
     data.options.push({
-      text: "Vrai",
+      text: "True",
       is_correct: trueIsCorrect,
     });
 
     data.options.push({
-      text: "Faux",
+      text: "False",
       is_correct: !trueIsCorrect,
     });
   }
@@ -199,7 +199,7 @@ export function readQuestionData(question = null) {
       if (Number(option.is_correct) === 1) {
         const label = option.text.trim().toLowerCase();
 
-        if (label === "vrai") {
+        if (label === "true" || label === "vrai") {
           form.answers.boolean = "true";
         } else {
           form.answers.boolean = "false";

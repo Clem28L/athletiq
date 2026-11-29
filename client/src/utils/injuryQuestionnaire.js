@@ -1,12 +1,12 @@
 function getOption(data, answer) {
-  // Récupérer la question correspondant à la réponse
+  // Get the question for this answer
   const question = data.questions[answer.questionId];
 
   if (!question) {
     return null;
   }
 
-  // Chercher l'option sélectionnée par l'utilisateur
+  // Find the option selected by the user
   for (const option of question.options) {
     if (option.id === answer.optionId) {
       return option;
@@ -16,7 +16,7 @@ function getOption(data, answer) {
   return null;
 }
 
-// Classer les blessures possibles selon la zone du corps et les réponses
+// Rank possible injuries using the body zone and answers
 export function rankInjuries(data, zone, answers) {
   const area = data.zones[zone.id];
   const ranked = [];
@@ -25,7 +25,7 @@ export function rankInjuries(data, zone, answers) {
     return ranked;
   }
 
-  // Parcourir les blessures associées à cette zone
+  // Go through the injuries linked to this zone
   for (const id of area.injuries) {
     let score = 0;
     let signs = 0;
@@ -34,32 +34,32 @@ export function rankInjuries(data, zone, answers) {
       const question = data.questions[answer.questionId];
       const option = getOption(data, answer);
 
-      // Ignorer les réponses qui n'apportent aucun point à cette blessure
+      // Skip answers that give no points to this injury
       if (!option || !option.scores || !option.scores[id]) {
         continue;
       }
 
-      // Ajouter les points associés à la réponse
+      // Add the points linked to this answer
       const points = option.scores[id];
       score += points;
 
-      // Compter les symptômes significatifs
+      // Count significant symptoms
       if (!question.context && points >= 2) {
         signs += 1;
       }
     }
 
-    // Conserver uniquement les blessures avec un score suffisant et au moins deux symptômes significatifs
+    // Keep only injuries with enough points and at least two significant symptoms
     if (score >= 6 && signs >= 2) {
       const candidate = { id: id, score: score };
       let position = 0;
 
-      // Trouver la position pour classer les blessures par score décroissant
+      // Find the position to sort injuries from highest to lowest score
       while (position < ranked.length && ranked[position].score >= score) {
         position += 1;
       }
 
-      // Insérer la blessure à la bonne position
+      // Insert the injury at the right position
       ranked.splice(position, 0, candidate);
     }
   }
@@ -67,7 +67,7 @@ export function rankInjuries(data, zone, answers) {
   return ranked;
 }
 
-// Générer le résultat final à partir des blessures classées
+// Build the final result from the ranked injuries
 export function getInjuryResult(data, zone, answers) {
   const ranked = rankInjuries(data, zone, answers);
 
@@ -78,17 +78,17 @@ export function getInjuryResult(data, zone, answers) {
   const reasons = [];
   const sources = [];
 
-  // Sélectionner la blessure ayant le score le plus élevé
+  // Select the injury with the highest score
   if (ranked.length > 0) {
     id = ranked[0].id;
   }
 
-  // Proposer une deuxième blessure si les scores sont proches
+  // Suggest a second injury when the scores are close
   if (ranked.length > 1 && ranked[0].score - ranked[1].score <= 3) {
     alternative = data.results[ranked[1].id];
   }
 
-  // Parcourir les réponses pour récupérer les explications et conseils
+  // Go through the answers to get explanations and advice
   for (const answer of answers) {
     const question = data.questions[answer.questionId];
     const option = getOption(data, answer);
@@ -113,7 +113,7 @@ export function getInjuryResult(data, zone, answers) {
     }
   }
 
-  // Récupérer les détails de la blessure principale
+  // Get the details of the main injury
   const details = data.results[id];
   const sourceIds = details.sources.slice();
 
@@ -123,7 +123,7 @@ export function getInjuryResult(data, zone, answers) {
     }
   }
 
-  // Ajouter la source liée aux conseils d'entraînement
+  // Add the source for the training advice
   if (trainingAdvice) {
     sourceIds.push("clinic-load");
   }
@@ -142,15 +142,15 @@ export function getInjuryResult(data, zone, answers) {
     advice = care;
   }
 
-  // Retourner toutes les informations nécessaires à l'affichage du résultat
+  // Return all information needed to show the result
   return {
-    id: id, // Identifiant de la blessure détectée
-    details: details, // Informations détaillées sur la blessure
-    advice: advice, // Conseils de soins adaptés à la blessure
-    alternative: alternative, // Autre blessure possible si les scores sont proches
-    reasons: reasons, // Raisons qui expliquent le résultat obtenu
-    sources: sources, // Sources médicales utilisées pour le résultat
-    trainingAdvice: trainingAdvice, // Conseils pour adapter l'entraînement
-    answers: answers, // Réponses données par l'utilisateur au questionnaire
+    id: id, // ID of the detected injury
+    details: details, // Details about the injury
+    advice: advice, // Care advice for the injury
+    alternative: alternative, // Another possible injury when the scores are close
+    reasons: reasons, // Reasons for the result
+    sources: sources, // Medical sources used for the result
+    trainingAdvice: trainingAdvice, // Advice to adjust training
+    answers: answers, // Answers given by the user in the questionnaire
   };
 }

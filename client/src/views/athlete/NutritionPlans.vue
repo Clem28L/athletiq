@@ -36,7 +36,7 @@ async function loadPlans(number) {
   }
 }
 
-// Ouvre un plan depuis la liste.
+// Open a plan from the list.
 function selectPlan(id) {
   router.push({ query: { plan: id } });
 }
@@ -111,7 +111,7 @@ function formatTime(minutes) {
   return Math.floor(total / 60) + " h " + (total % 60) + " min";
 }
 
-// Ouvre le formulaire, un plan précis ou la liste.
+// Open the form, a specific plan or the list.
 onMounted(() => {
   if (route.query.new === "1") {
     page.value = "planner";

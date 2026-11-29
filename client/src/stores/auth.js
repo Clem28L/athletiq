@@ -18,7 +18,7 @@ export function loadUserFromStorage() {
 // Login
 export function loginUser(userData, token) {
   localStorage.setItem("token", token);
-  localStorage.setItem("user", JSON.stringify(userData)); // ← ajouté
+  localStorage.setItem("user", JSON.stringify(userData));
   user.value = userData;
   isAuthenticated.value = true;
 }
@@ -26,7 +26,7 @@ export function loginUser(userData, token) {
 // Logout
 export function logoutUser() {
   localStorage.removeItem("token");
-  localStorage.removeItem("user"); // ← ajouté
+  localStorage.removeItem("user");
   user.value = null;
   isAuthenticated.value = false;
 }

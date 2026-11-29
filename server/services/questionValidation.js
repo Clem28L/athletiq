@@ -146,14 +146,18 @@ function validateQuestion(data) {
     }
 
     if (type_answer === "true_false") {
-      const labels = options.map((option) =>
-        option.text.trim().toLowerCase()
-      );
+      const labels = options.map((option) => {
+        const label = option.text.trim().toLowerCase();
+        // Keep older questions and clients using French labels compatible.
+        if (label === "vrai") return "true";
+        if (label === "faux") return "false";
+        return label;
+      });
 
       if (
         options.length !== 2 ||
-        !labels.includes("vrai") ||
-        !labels.includes("faux")
+        !labels.includes("true") ||
+        !labels.includes("false")
       ) {
         return "True/False questions need one True option and one False option.";
       }

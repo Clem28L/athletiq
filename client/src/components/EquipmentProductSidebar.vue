@@ -11,7 +11,7 @@ const sidebar = ref(null);
 const details = ref(null);
 const loading = ref(true);
 
-// Affiche le panneau et charge la fiche
+// Show the panel and load the product details
 onMounted(async () => {
   sidebar.value.showModal();
 
@@ -24,14 +24,14 @@ onMounted(async () => {
   }
 });
 
-// Ferme le panneau quand on clique sur le fond
+// Close the panel when the background is clicked
 function closeFromBackdrop(event) {
   if (event.target === sidebar.value) {
     sidebar.value.close();
   }
 }
 
-// Garde le nom des champs lisible
+// Keep field names easy to read
 function specLabel(name) {
   if (name === "drop_mm") {
     return "Drop";
@@ -40,7 +40,7 @@ function specLabel(name) {
   return name.replaceAll("_", " ").replace("gps ", "GPS ");
 }
 
-// Affiche les listes et le drop en millimètres
+// Show lists and shoe drop in millimetres
 function specValue(name, value) {
   if (name === "drop_mm") {
     return value + " mm";

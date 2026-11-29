@@ -6,7 +6,7 @@ const productFields = `
   e.image_url, e.model_reference
 `;
 
-// Regroupe les caractéristiques par produit
+// Group attributes by product
 function groupProducts(rows) {
   const products = new Map();
 
@@ -24,7 +24,7 @@ function groupProducts(rows) {
   return Array.from(products.values());
 }
 
-// Charge les produits actifs dans le budget
+// Load active products within the budget
 async function loadCatalogue(connection, category, budget) {
   if (!Number.isFinite(budget) || budget <= 0) {
     return [];
@@ -43,7 +43,7 @@ async function loadCatalogue(connection, category, budget) {
   return groupProducts(rows);
 }
 
-// Relit les produits dans leur ordre enregistré
+// Read products in their saved order
 async function loadSavedProducts(connection, submissionId) {
   const [rows] = await connection.execute(
     `SELECT ${productFields}
@@ -57,7 +57,7 @@ async function loadSavedProducts(connection, submissionId) {
   return rows;
 }
 
-// Charge la fiche d'un produit du catalogue
+// Load the details of a catalogue product
 async function loadProduct(connection, productId) {
   const [rows] = await connection.execute(
     `SELECT ${productFields}, a.attribute_name, a.attribute_value
@@ -85,16 +85,16 @@ async function loadProduct(connection, productId) {
   return { ...product, offers };
 }
 
-// Sauvegarde les réponses et le classement ensemble
+// Save the answers and ranking together
 async function saveEquipmentSelection(userId, quizId, category, answers, products) {
-  // Connexion réservée à cette transaction
+  // Connection used only for this transaction
   const { host, port, user, password, database, ssl } = db.config;
   const connection = await mysql.createConnection({ host, port, user, password, database, ssl });
 
   try {
     await connection.beginTransaction();
 
-    // Distingue le classement complet des anciennes sélections
+    // Tell the full ranking apart from older selections
     const savedAnswers = { ...answers, _selection_saved: "all_matches" };
     const [result] = await connection.execute(
       `INSERT INTO equipment_submissions (id_user, id_quiz, category, answers, created_at)

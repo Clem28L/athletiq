@@ -1,5 +1,5 @@
 <script setup>
-// Données reçues depuis la page
+// Data received from the page
 defineProps({
   item: {
     type: Object,
@@ -11,7 +11,7 @@ defineProps({
   },
 });
 
-// Envoie le choix ou la demande de questionnaire
+// Send the choice or the questionnaire request
 defineEmits(["choose", "find"]);
 </script>
 
@@ -24,7 +24,7 @@ defineEmits(["choose", "find"]);
     <div class="equipment-body">
       <h2>{{ details.name }}</h2>
 
-      <!-- La page se charge de la sauvegarde -->
+      <!-- The page handles saving -->
       <div class="equipment-choices" role="group" aria-label="Ownership">
         <button
           type="button"
@@ -70,7 +70,7 @@ defineEmits(["choose", "find"]);
   background: var(--surface);
 }
 
-/* Couleurs par catégorie */
+/* Colours by category */
 [data-category="trail_packs"] {
   --gear-art: #f3ece2;
   --gear-ink: #734f31;
@@ -125,7 +125,7 @@ h2 {
   margin-top: 10px;
 }
 
-/* Couleur du choix enregistré */
+/* Colour of the saved choice */
 .equipment-owned[aria-pressed="true"] {
   border-color: #72966e;
   background: #e8f2e4;

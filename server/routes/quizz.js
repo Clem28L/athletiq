@@ -5,7 +5,7 @@ const attemptController = require("../controllers/attemptController");
 const { verifyToken, requireRole } = require("../middleware/auth");
 const dashboardController = require("../controllers/dashboardController");
 
-// GET /api/quizzes → tous les quiz (expert)
+// GET /api/quizzes → all quizzes (expert)
 router.get(
   "/",
   verifyToken,
@@ -13,7 +13,7 @@ router.get(
   quizController.getAllQuizzes,
 );
 
-// GET /api/quizzes/published → quiz publiés (athlète)
+// GET /api/quizzes/published → published quizzes (athlete)
 router.get("/published", verifyToken, quizController.getPublishedQuizzes);
 router.get("/results",verifyToken,requireRole("athlete"),  attemptController.getMyResults);
 router.get("/dashboard", verifyToken, dashboardController.getDashboard);

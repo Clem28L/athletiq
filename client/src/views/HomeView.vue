@@ -26,7 +26,7 @@ const tools = [
 
 const selections = computed(() => equipment.value.filter((item) => item.latest_submission_id));
 
-// Les deux modules se chargent indépendamment.
+// Load both modules independently.
 watch(user, (_account, _previous, onCleanup) => {
   equipment.value = [];
   latestPlan.value = null;
@@ -46,7 +46,7 @@ watch(user, (_account, _previous, onCleanup) => {
   }).catch((error) => console.warn("Unable to load the latest nutrition plan.", error));
 }, { immediate: true });
 
-// Les outils avec un compte ouvrent la connexion pour un visiteur.
+// Tools that need an account send visitors to login.
 function toolDestination(tool) {
   if (!isAthlete.value && tool.route !== "injury") {
     return { name: "login" };

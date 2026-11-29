@@ -29,17 +29,17 @@ const links = computed(() => {
   ];
 });
 
-// Ferme le menu mobile après une navigation.
+// Close the mobile menu after navigation.
 watch(() => route.fullPath, () => {
   mobileOpen.value = false;
 });
 
-// Garde la rubrique active quand une fiche est ouverte.
+// Keep the section active when a details page is open.
 function isActive(path) {
   return route.path === path || route.path.startsWith(path + "/");
 }
 
-// Les outils personnels demandent un compte athlète.
+// Personal tools need an athlete account.
 function destination(path) {
   if (!isAthlete.value && !isExpert.value && path !== "/" && path !== "/injuries") {
     return "/login";

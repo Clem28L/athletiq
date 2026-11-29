@@ -10,21 +10,21 @@ const router = useRouter();
 const equipment = ref([]);
 const loading = ref(true);
 
-// Retour à la connexion après déconnexion
+// Return to login after logout
 watch(isAuthenticated, (authenticated) => {
   if (!authenticated) {
     router.replace("/login");
   }
 });
 
-// Charge les choix enregistrés
+// Load the saved choices
 async function loadEquipment() {
   loading.value = true;
 
   try {
     const data = await equipmentRequest("/categories", "GET");
     if (data) {
-      // État local de chaque tuile
+      // Local state of each card
       for (const item of data) {
         item.saving = false;
         item.error = "";
@@ -39,13 +39,13 @@ async function loadEquipment() {
   }
 }
 
-// Enregistre le choix d'une tuile
+// Save the choice for a card
 async function saveStatus(item, hasEquipment) {
   if (item.saving) {
     return false;
   }
 
-  // Le choix est déjà enregistré
+  // The choice is already saved
   if (item.has_equipment === hasEquipment) {
     return true;
   }
@@ -72,7 +72,7 @@ async function saveStatus(item, hasEquipment) {
   }
 }
 
-// Ouvre le questionnaire après avoir enregistré le choix
+// Open the questionnaire after saving the choice
 async function openQuestionnaire(item) {
   const saved = await saveStatus(item, false);
   if (saved && isAuthenticated.value) {
@@ -83,7 +83,7 @@ async function openQuestionnaire(item) {
   }
 }
 
-// Chargement à l'ouverture
+// Load when the page opens
 onMounted(loadEquipment);
 </script>
 

@@ -11,7 +11,7 @@ const {
 
 const router = express.Router();
 
-// Accès réservé aux athlètes
+// Only athletes can access these routes
 router.use(verifyToken, requireRole("athlete"));
 router.get("/categories", getCategories);
 router.get("/categories/:category/questionnaire", getQuestionnaire);

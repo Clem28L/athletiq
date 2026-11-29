@@ -115,9 +115,9 @@ function prepareAthleteQuestion(question) {
       publicOption.pair_side = option.pair_side;
     }
 
-    // Display the stored French labels in English.
+    // Display English labels, including for older questions stored in French.
     if (question.type_answer === "true_false") {
-      if (option.text.trim().toLowerCase() === "vrai") {
+      if (["true", "vrai"].includes(option.text.trim().toLowerCase())) {
         publicOption.text = "True";
       } else {
         publicOption.text = "False";

@@ -6,16 +6,16 @@ const {
   getQuizVersion,
   prepareAthleteQuestion,
 } = require("../services/quizData");
-// LISTE DES QUIZ
+// QUIZ LIST
 exports.getAllQuizzes = (req, res) => {
   const query = `
     SELECT id_quiz, title, description, module, category, published, created_at
     FROM quizzes
-    WHERE kind = 'educational'
+    WHERE kind = 'educational' AND id_user = ?
     ORDER BY created_at DESC
   `;
 
-  db.query(query, (err, results) => {
+  db.query(query, [req.user.id_user], (err, results) => {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
@@ -24,7 +24,7 @@ exports.getAllQuizzes = (req, res) => {
   });
 };
 
-// LISTE DES QUIZ PUBLIÉS (pour les athlètes)
+// PUBLISHED QUIZ LIST (for athletes)
 exports.getPublishedQuizzes = (req, res) => {
   const query = `
     SELECT id_quiz, title, description, module, category
@@ -156,7 +156,7 @@ exports.updateQuiz = (req, res) => {
   const quizId = req.params.id;
 
   // Get the updated quiz information from the request body
-  const { title, description, module, category, published } = req.body;
+  const { title, description, module, category = "", published } = req.body;
 
   // Check if all required fields are provided
   if (
@@ -168,45 +168,26 @@ exports.updateQuiz = (req, res) => {
     return res.status(400).json({ error: "All fields are required." });
   }
 
-  // Check if the quiz exists
-  const checkQuery = `
-    SELECT id_quiz
-    FROM quizzes
-    WHERE id_quiz = ? AND kind = 'educational'
+  // Check ownership in the update itself.
+  const query = `
+    UPDATE quizzes
+    SET title = ?, description = ?, module = ?, category = ?, published = ?
+    WHERE id_quiz = ? AND id_user = ? AND kind = 'educational'
   `;
 
-  db.query(checkQuery, [quizId], (err, results) => {
-    // Handle database errors
-    if (err) {
-      return res.status(500).json({ error: err.message });
-    }
-
-    // Check if the quiz was found
-    if (results.length === 0) {
-      return res.status(404).json({ error: "Quiz not found." });
-    }
-
-    // Update the quiz in the database
-    const query = `
-      UPDATE quizzes
-      SET title = ?, description = ?, module = ?, category = ?, published = ?
-      WHERE id_quiz = ? AND kind = 'educational'
-    `;
-
-    db.query(
-      query,
-      [title, description, module, category, published, quizId],
-      (err) => {
-        // Handle database errors
-        if (err) {
-          return res.status(500).json({ error: err.message });
-        }
-
-        // Return the success message
-        res.json({ message: "Quiz updated." });
-      },
-    );
-  });
+  db.query(
+    query,
+    [title, description, module, category, published, quizId, req.user.id_user],
+    (err, result) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ error: "Quiz not found or inaccessible." });
+      }
+      res.json({ message: "Quiz updated." });
+    },
+  );
 };
 
 exports.deleteQuiz = (req, res) => {
@@ -216,10 +197,10 @@ exports.deleteQuiz = (req, res) => {
   // Delete the quiz from the database
   const query = `
     DELETE FROM quizzes
-    WHERE id_quiz = ? AND kind = 'educational'
+    WHERE id_quiz = ? AND id_user = ? AND kind = 'educational'
   `;
 
-  db.query(query, [quizId], (err, result) => {
+  db.query(query, [quizId, req.user.id_user], (err, result) => {
     // Handle database errors
     if (err) {
       return res.status(500).json({ error: err.message });
@@ -239,80 +220,42 @@ exports.publishQuiz = (req, res) => {
   // Get the quiz ID from the URL
   const quizId = req.params.id;
 
-  // Check if the quiz exists
-  const checkQuery = `
-    SELECT id_quiz
-    FROM quizzes
-    WHERE id_quiz = ? AND kind = 'educational'
+  // Publish only a quiz owned by this expert.
+  const query = `
+    UPDATE quizzes
+    SET published = TRUE
+    WHERE id_quiz = ? AND id_user = ? AND kind = 'educational'
   `;
 
-  db.query(checkQuery, [quizId], (err, results) => {
-    // Handle database errors
+  db.query(query, [quizId, req.user.id_user], (err, result) => {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
-
-    // Check if the quiz was found
-    if (results.length === 0) {
-      return res.status(404).json({ error: "Quiz not found." });
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: "Quiz not found or inaccessible." });
     }
-
-    // Publish the quiz
-    const query = `
-      UPDATE quizzes
-      SET published = TRUE
-      WHERE id_quiz = ? AND kind = 'educational'
-    `;
-
-    db.query(query, [quizId], (err) => {
-      // Handle database errors
-      if (err) {
-        return res.status(500).json({ error: err.message });
-      }
-
-      // Return the success message
-      return res.json({ message: "Quiz published." });
-    });
+    return res.json({ message: "Quiz published." });
   });
 };
 exports.unpublishQuiz = (req, res) => {
   // Get the quiz ID from the URL
   const quizId = req.params.id;
 
-  // Check if the quiz exists
-  const checkQuery = `
-    SELECT id_quiz
-    FROM quizzes
-    WHERE id_quiz = ? AND kind = 'educational'
+  // Unpublish only a quiz owned by this expert.
+  const query = `
+    UPDATE quizzes
+    SET published = FALSE
+    WHERE id_quiz = ? AND id_user = ? AND kind = 'educational'
   `;
 
-  db.query(checkQuery, [quizId], (err, results) => {
-    // Handle database errors
+  db.query(query, [quizId, req.user.id_user], (err, result) => {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
-
-    // Check if the quiz was found
-    if (results.length === 0) {
-      return res.status(404).json({ error: "Quiz not found." });
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: "Quiz not found or inaccessible." });
     }
-
-    // Unpublish the quiz
-    const query = `
-      UPDATE quizzes
-      SET published = FALSE
-      WHERE id_quiz = ? AND kind = 'educational'
-    `;
-
-    db.query(query, [quizId], (err) => {
-      // Handle database errors
-      if (err) {
-        return res.status(500).json({ error: err.message });
-      }
-
-      // Return the success message
-      return res.json({ message: "Quiz unpublished." });
-    });
+    return res.json({ message: "Quiz unpublished." });
   });
 };
 
