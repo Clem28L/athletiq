@@ -17,7 +17,7 @@ async function handleSubmit() {
 
   // Required fields
   if (!email.value || !password.value) {
-    error.value = "Please fill in all fields.";
+    error.value = "Enter your email address and password.";
     return;
   }
 
@@ -45,13 +45,13 @@ async function handleSubmit() {
 
     // Handle login errors
     if (!response.ok) {
-      error.value = data.error || data.message || "Login failed.";
+      error.value = data.error || data.message || "Unable to log in. Check your email and password, then try again.";
       return;
     }
 
     // Check the response data
     if (!data.token || !data.user) {
-      error.value = "Invalid response from server.";
+      error.value = "Login could not be completed. Please try again.";
       return;
     }
 

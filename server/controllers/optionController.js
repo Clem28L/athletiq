@@ -9,7 +9,7 @@ exports.addOption = (req, res) => {
 
   // Required field
   if (!text) {
-    return res.status(400).json({ error: "Option text is required" });
+    return res.status(400).json({ error: "Enter the option text before saving." });
   }
 
   let isCorrectValue = 0;
@@ -26,7 +26,8 @@ exports.addOption = (req, res) => {
 
   db.query(query, [text, isCorrectValue, questionId, req.user.id_user], (err, result) => {
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to add this option. Please try again." });
     }
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: "Question not found" });
@@ -47,7 +48,7 @@ exports.updateOption = (req, res) => {
   const { text, is_correct } = req.body;
 
   if (!text) {
-    return res.status(400).json({ error: "Option text is required" });
+    return res.status(400).json({ error: "Enter the option text before saving." });
   }
 
   let isCorrectValue = 0;
@@ -65,7 +66,8 @@ exports.updateOption = (req, res) => {
 
   db.query(query, [text, isCorrectValue, optionId, req.user.id_user], (err, result) => {
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to save this option. Please try again." });
     }
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: "Option not found" });
@@ -89,7 +91,8 @@ exports.deleteOption = (req, res) => {
 
   db.query(query, [optionId, req.user.id_user], (err, result) => {
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to delete this option. Please try again." });
     }
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: "Option not found" });

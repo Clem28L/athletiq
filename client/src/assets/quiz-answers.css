@@ -51,11 +51,6 @@
   font-size: 14px;
 }
 
-.athlete-quizzes-page .answer-fields input[type="range"] {
-  width: 100%;
-  accent-color: var(--primary);
-}
-
 /* Ordering controls */
 .athlete-quizzes-page .answer-row {
   display: flex;
@@ -153,13 +148,183 @@
 }
 
 .athlete-quizzes-page .answer-mark {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
   margin-left: auto;
+}
+
+.athlete-quizzes-page .answer-choice-note {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Keep the score visible between questions without counting an answer twice. */
+.athlete-quizzes-page .quiz-live-score {
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.athlete-quizzes-page .quiz-score-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.athlete-quizzes-page .quiz-live-score-value,
+.athlete-quizzes-page .quiz-checked-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.athlete-quizzes-page .quiz-live-score-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.athlete-quizzes-page .quiz-live-score-value strong {
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.athlete-quizzes-page .quiz-check-progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--line);
+  accent-color: var(--primary);
+}
+
+.athlete-quizzes-page .quiz-check-progress::-webkit-progress-bar {
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.athlete-quizzes-page .quiz-check-progress::-webkit-progress-value {
+  border-radius: 6px;
+  background: var(--primary);
+}
+
+.athlete-quizzes-page .quiz-check-progress::-moz-progress-bar {
+  border-radius: 6px;
+  background: var(--primary);
+}
+
+.athlete-quizzes-page .quiz-question-feedback,
+.athlete-quizzes-page .quiz-feedback-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.athlete-quizzes-page .quiz-question-feedback {
+  flex-wrap: wrap;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.athlete-quizzes-page .quiz-feedback-correct {
+  color: #35634b;
+}
+
+.athlete-quizzes-page .quiz-feedback-wrong {
+  color: #92534f;
+}
+
+.athlete-quizzes-page .quiz-earned-points {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f1f0ec;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* A larger thumb and track make answer sliders easier to grab. */
+.athlete-quizzes-page .answer-fields input[type="range"] {
+  --slider-color: var(--primary);
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"].answer-correct {
+  --slider-color: #5a8a6e;
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"].answer-wrong {
+  --slider-color: #b57570;
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"]::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"]::-moz-range-track {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"]::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -7px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--slider-color);
+  box-shadow: 0 0 0 1px var(--slider-color);
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--slider-color);
+  box-shadow: 0 0 0 1px var(--slider-color);
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"]:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"]:active {
+  cursor: grabbing;
+}
+
+.athlete-quizzes-page .answer-fields input[type="range"]:disabled {
+  cursor: default;
 }
 
 .athlete-quizzes-page .answer-correction {
   margin: 16px 0 24px;
-  padding-left: 16px;
-  border-left: 2px solid #d6e4d9;
 }
 
 .athlete-quizzes-page .answer-correction-label {

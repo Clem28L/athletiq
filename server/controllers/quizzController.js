@@ -17,7 +17,8 @@ exports.getAllQuizzes = (req, res) => {
 
   db.query(query, [req.user.id_user], (err, results) => {
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to load your quizzes. Please try again." });
     }
 
     res.json(results);
@@ -35,7 +36,8 @@ exports.getPublishedQuizzes = (req, res) => {
 
   db.query(query, (err, results) => {
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to load the published quizzes. Please try again." });
     }
 
     res.json(results);
@@ -124,7 +126,7 @@ exports.createQuiz = (req, res) => {
 
   // Check if all required fields are provided
   if (!title || !description || !module) {
-    return res.status(400).json({ error: "All fields are required." });
+    return res.status(400).json({ error: "Enter a title and description, then choose a module." });
   }
 
   // Create the quiz with published set to false
@@ -139,7 +141,8 @@ exports.createQuiz = (req, res) => {
     (err, result) => {
       // Handle database errors
       if (err) {
-        return res.status(500).json({ error: err.message });
+        console.error(err);
+        return res.status(500).json({ error: "Unable to create the quiz. Please try again." });
       }
 
       // Return the success message and the new quiz ID
@@ -165,7 +168,7 @@ exports.updateQuiz = (req, res) => {
     !module ||
     typeof published !== "boolean"
   ) {
-    return res.status(400).json({ error: "All fields are required." });
+    return res.status(400).json({ error: "Enter a title and description, then choose a module." });
   }
 
   // Check ownership in the update itself.
@@ -180,7 +183,8 @@ exports.updateQuiz = (req, res) => {
     [title, description, module, category, published, quizId, req.user.id_user],
     (err, result) => {
       if (err) {
-        return res.status(500).json({ error: err.message });
+        console.error(err);
+        return res.status(500).json({ error: "Unable to save this quiz. Please try again." });
       }
       if (result.affectedRows === 0) {
         return res.status(404).json({ error: "Quiz not found or inaccessible." });
@@ -203,7 +207,8 @@ exports.deleteQuiz = (req, res) => {
   db.query(query, [quizId, req.user.id_user], (err, result) => {
     // Handle database errors
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to delete this quiz. Please try again." });
     }
 
     // Check if the quiz was found
@@ -229,7 +234,8 @@ exports.publishQuiz = (req, res) => {
 
   db.query(query, [quizId, req.user.id_user], (err, result) => {
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to publish this quiz. Please try again." });
     }
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: "Quiz not found or inaccessible." });
@@ -250,7 +256,8 @@ exports.unpublishQuiz = (req, res) => {
 
   db.query(query, [quizId, req.user.id_user], (err, result) => {
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to unpublish this quiz. Please try again." });
     }
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: "Quiz not found or inaccessible." });

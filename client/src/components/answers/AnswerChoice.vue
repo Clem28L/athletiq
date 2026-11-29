@@ -22,6 +22,22 @@ const props = defineProps({
 
 const emit = defineEmits(["update:modelValue"]);
 
+// In a multiple-choice question, a correct option can still have been missed.
+function isMissedOption(id) {
+  if (!props.feedback || props.question.type_answer !== "multiple_choice" || props.modelValue.includes(id)) {
+    return false;
+  }
+
+  return props.feedback.items.some((item) => item.key === id && item.correct === true);
+}
+
+function getChoiceFeedbackClass(id) {
+  if (isMissedOption(id)) {
+    return "answer-wrong";
+  }
+  return getFeedbackClass(props.feedback, id);
+}
+
 // Update the selection before the answer is checked.
 function selectOption(id, checked) {
   if (props.feedback) {
@@ -55,7 +71,7 @@ function selectOption(id, checked) {
       v-if="showHelp && question.type_answer === 'multiple_choice'"
       class="answer-help"
     >
-      Select all correct answers.
+      Select all correct answers. All are required to earn points.
     </p>
 
     <p v-else-if="showHelp" class="answer-help">
@@ -68,7 +84,7 @@ function selectOption(id, checked) {
       class="answer-option"
       :class="[
         { 'answer-option-selected': modelValue.includes(option.id) },
-        getFeedbackClass(feedback, option.id),
+        getChoiceFeedbackClass(option.id),
       ]"
     >
       <input
@@ -87,8 +103,9 @@ function selectOption(id, checked) {
       />
 
       <span>{{ option.text }}</span>
-      <span v-if="getFeedbackClass(feedback, option.id)" class="answer-mark">
-        <AnswerStatusIcon :correct="getFeedbackClass(feedback, option.id) === 'answer-correct'" />
+      <span v-if="getChoiceFeedbackClass(option.id)" class="answer-mark">
+        <span v-if="isMissedOption(option.id)" class="answer-choice-note">Missed</span>
+        <AnswerStatusIcon :correct="getChoiceFeedbackClass(option.id) === 'answer-correct'" />
       </span>
     </label>
   </div>

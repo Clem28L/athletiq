@@ -20,6 +20,7 @@ const questionTitle = ref(null);
 const loading = ref(true);
 const submitting = ref(false);
 const submitError = ref("");
+const loadError = ref("");
 let loadId = 0;
 
 // Question to display
@@ -47,6 +48,7 @@ async function loadQuestionnaire() {
   loading.value = true;
   submitting.value = false;
   submitError.value = "";
+  loadError.value = "";
   questionnaire.value = null;
   questionIndex.value = 0;
   answers.value = {};
@@ -66,10 +68,10 @@ async function loadQuestionnaire() {
     }
 
     questionnaire.value = data;
-  } catch {
-    // Return to the grid if the questionnaire cannot load
+  } catch (err) {
+    // Keep the error visible so the athlete can retry or return to Equipment.
     if (requestId === loadId) {
-      router.replace("/equipment");
+      loadError.value = err.message || "Unable to load this questionnaire. Please try again.";
     }
   } finally {
     if (requestId === loadId) {
@@ -118,7 +120,7 @@ async function submitQuestionnaire() {
       return;
     }
 
-    submitError.value = "Couldn't save your answers. Try again.";
+    submitError.value = err.message || "Unable to save your answers. Please try again.";
     if (err.status === 409) {
       submitError.value = "The questionnaire changed. Reopen it from Equipment.";
     }
@@ -148,6 +150,11 @@ watch(isAuthenticated, (authenticated) => {
       </RouterLink>
 
       <p v-if="loading" class="athlete-state" role="status">Loading…</p>
+
+      <div v-else-if="loadError" class="athlete-state athlete-error" role="alert">
+        <p>{{ loadError }}</p>
+        <button type="button" class="refresh-button" @click="loadQuestionnaire">Try again</button>
+      </div>
 
       <template v-else-if="currentQuestion">
         <header class="athlete-page-header">

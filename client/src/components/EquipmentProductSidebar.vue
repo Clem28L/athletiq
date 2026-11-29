@@ -92,7 +92,7 @@ function specValue(name, value) {
 
         <div class="product-content">
           <p v-if="loading" role="status">Loading…</p>
-          <p v-else-if="!details" role="alert">Couldn't load product details.</p>
+          <p v-else-if="!details" role="alert">Unable to load product details. Close this panel and try again.</p>
 
           <template v-else>
             <section v-if="details.offers.length" class="product-section">

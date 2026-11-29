@@ -8,7 +8,7 @@ exports.register = async (req, res) => {
 
   // Check that no required field is empty
   if (!name || !email || !password || !role) {
-    return res.status(400).json({ error: "All fields are required." });
+    return res.status(400).json({ error: "Enter your name, email and password, then choose a role." });
   }
 
   if (typeof name !== "string" || !name.trim() || name.trim().length > 100) {
@@ -26,7 +26,7 @@ exports.register = async (req, res) => {
   }
   // bcrypt uses at most 72 bytes of a password.
   if (Buffer.byteLength(password, "utf8") > 72) {
-    return res.status(400).json({ error: "Password is too long." });
+    return res.status(400).json({ error: "Password is too long. Try a shorter password." });
   }
   if (role !== "athlete" && role !== "expert") {
     return res.status(400).json({ error: "Choose Athlete or Expert." });
@@ -47,7 +47,7 @@ exports.register = async (req, res) => {
     (err, result) => {
       if (err) {
         if (err.code === "ER_DUP_ENTRY") {
-          return res.status(409).json({ error: "This email address is already registered." });
+          return res.status(409).json({ error: "This email address is already registered. Log in or use another email address." });
         }
         return res.status(500).json({ error: "Unable to create the account." });
       }
@@ -78,7 +78,7 @@ exports.login = (req, res) => {
       }
 
       if (results.length === 0) {
-        return res.status(401).json({ error: "Email address not found." });
+        return res.status(401).json({ error: "Email or password is incorrect. Please check both and try again." });
       }
 
       const user = results[0];
@@ -88,7 +88,7 @@ exports.login = (req, res) => {
         const ok = await bcrypt.compare(password, user.password_hash);
 
         if (!ok) {
-          return res.status(401).json({ error: "Incorrect password." });
+          return res.status(401).json({ error: "Email or password is incorrect. Please check both and try again." });
         }
 
         // Create the token (valid for 2 hours)

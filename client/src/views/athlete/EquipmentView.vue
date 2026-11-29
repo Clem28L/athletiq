@@ -9,6 +9,7 @@ import { categoryDetails } from "@/utils/equipmentCategories";
 const router = useRouter();
 const equipment = ref([]);
 const loading = ref(true);
+const loadError = ref("");
 
 // Return to login after logout
 watch(isAuthenticated, (authenticated) => {
@@ -20,6 +21,7 @@ watch(isAuthenticated, (authenticated) => {
 // Load the saved choices
 async function loadEquipment() {
   loading.value = true;
+  loadError.value = "";
 
   try {
     const data = await equipmentRequest("/categories", "GET");
@@ -32,8 +34,8 @@ async function loadEquipment() {
 
       equipment.value = data;
     }
-  } catch {
-    router.replace("/");
+  } catch (err) {
+    loadError.value = err.message || "Unable to load equipment. Please try again.";
   } finally {
     loading.value = false;
   }
@@ -64,8 +66,8 @@ async function saveStatus(item, hasEquipment) {
 
     item.has_equipment = saved.has_equipment;
     return true;
-  } catch {
-    item.error = "Couldn't save. Try again.";
+  } catch (err) {
+    item.error = err.message || "Unable to save your equipment choice. Please try again.";
     return false;
   } finally {
     item.saving = false;
@@ -92,6 +94,10 @@ onMounted(loadEquipment);
     <h1>Equipment</h1>
 
     <p v-if="loading" role="status">Loading…</p>
+    <div v-else-if="loadError" class="equipment-load-error" role="alert">
+      <p>{{ loadError }}</p>
+      <button type="button" class="button button-outline" @click="loadEquipment">Try again</button>
+    </div>
     <div v-else class="equipment-grid">
       <EquipmentCard
         v-for="item in equipment"

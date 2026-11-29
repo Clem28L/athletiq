@@ -42,13 +42,13 @@ async function loadQuizzes() {
     const data = await response.json();
 
     if (!response.ok) {
-      error.value = data.error || "Loading error";
+      error.value = data.error || "Unable to load your quizzes. Please try again.";
       return;
     }
 
     quizzes.value = data;
   } catch (err) {
-    error.value = "Cannot reach the server";
+    error.value = "Cannot connect to the server. Check your connection and try again.";
   } finally {
     loading.value = false;
   }
@@ -69,7 +69,8 @@ async function deleteQuiz(id) {
     });
 
     if (!response.ok) {
-      alert("Delete failed");
+      const data = await response.json().catch(() => ({}));
+      alert(data.error || "Unable to delete this quiz. Please try again.");
       return;
     }
 
@@ -77,7 +78,7 @@ async function deleteQuiz(id) {
       return quiz.id_quiz !== id;
     });
   } catch (err) {
-    alert("Server error");
+    alert("Cannot connect to the server. The deletion could not be confirmed. Refresh the quiz list before trying again.");
   }
 }
 
@@ -103,13 +104,14 @@ async function togglePublish(quiz) {
     );
 
     if (!response.ok) {
-      alert("Error");
+      const data = await response.json().catch(() => ({}));
+      alert(data.error || "Unable to change the quiz publication status. Please try again.");
       return;
     }
 
     quiz.published = !quiz.published;
   } catch (err) {
-    alert("Server error");
+    alert("Cannot connect to the server. The publication change could not be confirmed. Refresh the quiz list before trying again.");
   }
 }
 
@@ -160,7 +162,7 @@ onMounted(loadQuizzes);
       Loading...
     </div>
 
-    <div v-else-if="error" class="state-msg error">
+    <div v-else-if="error" class="state-msg error" role="alert">
       {{ error }}
     </div>
 

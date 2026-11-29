@@ -18,6 +18,7 @@ import AnswerOrdering from "@/components/answers/AnswerOrdering.vue";
 import AnswerMatching from "@/components/answers/AnswerMatching.vue";
 import AnswerCategories from "@/components/answers/AnswerCategories.vue";
 import AnswerCorrection from "@/components/answers/AnswerCorrection.vue";
+import AnswerStatusIcon from "@/components/answers/AnswerStatusIcon.vue";
 
 import "@/assets/athlete-quizzes.css";
 import "@/assets/quiz-answers.css";
@@ -65,20 +66,35 @@ const currentFeedback = computed(function () {
   return feedback;
 });
 
-// Count complete answers, even when they are wrong.
-const answeredCount = computed(function () {
-  let count = 0;
+// Count each checked question once, using the server's correction.
+const score = computed(function () {
+  let earned = 0;
+  let total = 0;
+  let checked = 0;
 
   for (let i = 0; i < questions.value.length; i++) {
     const question = questions.value[i];
-    const value = answers.value[question.id_question];
+    const points = Number(question.points);
+    const feedback = feedbacks.value[question.id_question];
+    total += points;
 
-    if (isAnswerComplete(question, value)) {
-      count++;
+    if (feedback) {
+      checked++;
+      if (feedback.correct) {
+        earned += points;
+      }
     }
   }
 
-  return count;
+  return { earned, total, checked };
+});
+
+// A question earns all its points or none, as in the final server score.
+const currentPoints = computed(function () {
+  if (currentFeedback.value && currentFeedback.value.correct) {
+    return Number(currentQuestion.value.points);
+  }
+  return 0;
 });
 
 // Load the quiz and start with empty answers.
@@ -127,14 +143,14 @@ async function loadQuiz() {
     }
 
     if (!response.ok) {
-      error.value = "Unable to load this quiz.";
+      error.value = "Unable to load this quiz. Return to the quiz list and try again.";
       return;
     }
 
     const data = await response.json();
 
     if (!data || !Array.isArray(data.questions) || !data.version) {
-      error.value = "The server returned an invalid response.";
+      error.value = "The quiz could not be loaded correctly. Refresh the page and try again.";
       return;
     }
 
@@ -147,7 +163,7 @@ async function loadQuiz() {
       answers.value[question.id_question] = createAnswer(question);
     }
   } catch (err) {
-    error.value = "Unable to contact the server.";
+    error.value = "Cannot connect to the server. Check your connection and try again.";
   } finally {
     loading.value = false;
   }
@@ -193,7 +209,7 @@ async function checkCurrentAnswer() {
     const data = await response.json();
 
     if (!response.ok) {
-      submitError.value = "Unable to check this answer.";
+      submitError.value = "Unable to check this answer. Please try again.";
 
       if (data.error) {
         submitError.value = data.error;
@@ -321,7 +337,7 @@ async function submitQuiz() {
     result.value = data;
   } catch (err) {
     submitError.value =
-      "Unable to confirm the submission. Check the server before trying again.";
+      "The submission could not be confirmed. Check My results before submitting again.";
   } finally {
     submitting.value = false;
   }
@@ -362,6 +378,23 @@ onMounted(loadQuiz);
           <p v-if="quiz.description">{{ quiz.description }}</p>
         </div>
       </header>
+
+      <section v-if="!result && questions.length > 0" class="quiz-live-score" aria-label="Quiz progress">
+        <div class="quiz-score-overview">
+          <p class="quiz-live-score-value" aria-live="polite" aria-atomic="true">
+            <span>Score</span>
+            <strong>{{ score.earned }} / {{ score.total }}</strong>
+            <span>points</span>
+          </p>
+          <p class="quiz-checked-count">{{ score.checked }} / {{ questions.length }} checked</p>
+        </div>
+        <progress
+          class="quiz-check-progress"
+          :value="score.checked"
+          :max="questions.length"
+          aria-label="Questions checked"
+        />
+      </section>
 
       <!-- Show the result after the server has saved the attempt. -->
       <section
@@ -410,7 +443,7 @@ onMounted(loadQuiz);
           </p>
 
           <span class="question-points">
-            {{ currentQuestion.points }} points
+            {{ currentQuestion.points }} {{ Number(currentQuestion.points) === 1 ? 'point' : 'points' }} available
           </span>
         </div>
 
@@ -486,11 +519,17 @@ onMounted(loadQuiz);
           />
         </fieldset>
 
-        <AnswerCorrection v-if="currentFeedback" :feedback="currentFeedback" />
+        <div v-if="currentFeedback" class="quiz-question-feedback" role="status">
+          <span class="quiz-feedback-label" :class="currentFeedback.correct ? 'quiz-feedback-correct' : 'quiz-feedback-wrong'">
+            <AnswerStatusIcon :correct="currentFeedback.correct" />
+            {{ currentFeedback.correct ? 'Correct' : 'Incorrect' }}
+          </span>
+          <span class="quiz-earned-points">
+            {{ currentPoints > 0 ? '+' : '' }}{{ currentPoints }} {{ currentPoints === 1 ? 'point' : 'points' }}
+          </span>
+        </div>
 
-        <p class="answer-help">
-          {{ answeredCount }} / {{ questions.length }} answered
-        </p>
+        <AnswerCorrection v-if="currentFeedback" :feedback="currentFeedback" />
 
         <p v-if="submitError" class="athlete-error" role="alert">
           {{ submitError }}

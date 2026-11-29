@@ -208,7 +208,8 @@ exports.deleteQuestion = (req, res) => {
   db.query(checkQuery, [questionId], (err, results) => {
     // Handle database errors
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error(err);
+      return res.status(500).json({ error: "Unable to delete this question. Please try again." });
     }
 
     // Check if the question exists
@@ -241,7 +242,8 @@ exports.deleteQuestion = (req, res) => {
       (err, result) => {
         // Handle database errors
         if (err) {
-          return res.status(500).json({ error: err.message });
+          console.error(err);
+          return res.status(500).json({ error: "Unable to delete this question. Please try again." });
         }
 
         if (result.affectedRows === 0) {

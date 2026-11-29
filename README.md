@@ -54,3 +54,39 @@ Open `http://localhost:8080`. Keep the API on port 3000.
 You can create Athlete and Expert accounts from the registration page.
 Athletes can use the imported published quizzes. Each expert manages only their
 own quizzes, so a new expert account starts with an empty quiz list.
+
+## 4. Clone and start from GitHub
+
+Install Git and Node.js 24 with npm. This project was tested with Node.js 24.18.
+Once the connection is configured as described above, run:
+
+```bash
+git clone https://github.com/Clem28L/athletiq.git
+cd athletiq
+npm ci
+npm ci --prefix server
+npm ci --prefix client
+npm run dev
+```
+
+Open `http://localhost:8080`. The API runs on `http://localhost:3000`.
+Keep the terminal open. Press `Ctrl+C` to stop both services.
+
+To run the services separately, use two terminals from the project root:
+
+```bash
+# First terminal
+npm run server
+
+# Second terminal
+npm run client
+```
+
+To check the production build:
+
+```bash
+npm run build --prefix client
+```
+
+If the page cannot connect to the server, check that both services are still
+running and that ports 3000 and 8080 are available.

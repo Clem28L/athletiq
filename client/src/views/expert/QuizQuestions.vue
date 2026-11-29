@@ -68,15 +68,19 @@ async function request(path, method = "GET", body = null) {
     options.body = JSON.stringify(body);
   }
 
-  const response = await fetch(
-    "http://localhost:3000/api" + path,
-    options
-  );
+  let response;
+  try {
+    response = await fetch("http://localhost:3000/api" + path, options);
+  } catch {
+    throw new Error("Cannot connect to the server. Check your connection and try again.");
+  }
 
-  const data = await response.json();
+  const data = await response.json().catch(() => {
+    throw new Error("The server response could not be read. Refresh the quiz before trying again.");
+  });
 
   if (!response.ok) {
-    throw new Error(data.error || "The request failed.");
+    throw new Error(data.error || "This action could not be completed. Please try again.");
   }
 
   return data;

@@ -42,7 +42,7 @@ async function loadQuiz() {
     const data = await response.json();
 
     if (!response.ok) {
-      error.value = data.error || "Failed to load quiz.";
+      error.value = data.error || "Unable to load this quiz. Return to the quiz list and try again.";
       return;
     }
 
@@ -53,7 +53,7 @@ async function loadQuiz() {
     category.value = data.category;
     published.value = Boolean(data.published);
   } catch (err) {
-    error.value = "Cannot reach the server.";
+    error.value = "Cannot connect to the server. Check your connection and try again.";
   } finally {
     loadingQuiz.value = false;
   }
@@ -69,7 +69,7 @@ async function handleSubmit() {
     !description.value ||
     !module.value
   ) {
-    error.value = "All fields are required.";
+    error.value = "Enter a title and description, then choose a module.";
     return;
   }
 
@@ -103,14 +103,14 @@ async function handleSubmit() {
     const data = await response.json();
 
     if (!response.ok) {
-      error.value = data.error || "Failed to save quiz.";
+      error.value = data.error || "Unable to save this quiz. Check the details and try again.";
       return;
     }
 
     // Go back to the list after saving.
     router.push("/expert/quizzes");
   } catch (err) {
-    error.value = "Cannot reach the server.";
+    error.value = "Cannot connect to the server. The save could not be confirmed. Check the quiz list before trying again.";
   } finally {
     loading.value = false;
   }
@@ -179,7 +179,7 @@ onMounted(loadQuiz);
         </label>
       </div>
 
-      <p v-if="error" class="error-msg">{{ error }}</p>
+      <p v-if="error" class="error-msg" role="alert">{{ error }}</p>
 
       <div class="form-actions">
         <button type="button" class="btn-secondary" @click="goBack">

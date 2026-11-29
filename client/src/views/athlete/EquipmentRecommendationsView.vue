@@ -10,7 +10,7 @@ const route = useRoute();
 const router = useRouter();
 const selection = ref(null);
 const loading = ref(true);
-const loadError = ref(false);
+const loadError = ref("");
 const selectedProduct = ref(null);
 let loadId = 0;
 
@@ -21,7 +21,7 @@ const budget = computed(() => selection.value?.answers?.budget_max);
 async function loadSelection(id) {
   const requestId = ++loadId;
   loading.value = true;
-  loadError.value = false;
+  loadError.value = "";
   selection.value = null;
   selectedProduct.value = null;
 
@@ -31,9 +31,9 @@ async function loadSelection(id) {
     if (requestId === loadId && data) {
       selection.value = data;
     }
-  } catch {
+  } catch (err) {
     if (requestId === loadId) {
-      loadError.value = true;
+      loadError.value = err.message || "Unable to open this selection. Return to Equipment and try again.";
     }
   } finally {
     if (requestId === loadId) {
@@ -59,7 +59,7 @@ watch(isAuthenticated, (authenticated) => {
     </RouterLink>
 
     <p v-if="loading" class="selection-message" role="status">Loading…</p>
-    <p v-else-if="loadError" class="selection-message" role="alert">Couldn't open this selection.</p>
+    <p v-else-if="loadError" class="selection-message" role="alert">{{ loadError }}</p>
 
     <template v-else-if="selection">
       <header class="selection-header">
