@@ -1,10 +1,7 @@
+-- AthletiQ database: tables and data.
+
 CREATE DATABASE  IF NOT EXISTS `defaultdb` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `defaultdb`;
--- MySQL dump 10.13  Distrib 8.0.36, for Linux (x86_64)
---
--- Host: athletiq-clemloy28-80e0.e.aivencloud.com    Database: defaultdb
--- ------------------------------------------------------
--- Server version	8.4.11
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -17,14 +14,7 @@ USE `defaultdb`;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
---
--- GTID state at the beginning of the backup 
---
-
-
---
--- Table structure for table `athlete_profiles`
---
+-- Table: athlete_profiles
 
 DROP TABLE IF EXISTS `athlete_profiles`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -47,9 +37,7 @@ CREATE TABLE `athlete_profiles` (
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `athlete_profiles`
---
+-- Data: athlete_profiles
 
 LOCK TABLES `athlete_profiles` WRITE;
 /*!40000 ALTER TABLE `athlete_profiles` DISABLE KEYS */;
@@ -57,9 +45,7 @@ INSERT INTO `athlete_profiles` VALUES (1,4,'running',30.00,'intermediate',NULL,N
 /*!40000 ALTER TABLE `athlete_profiles` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `attempt_answer_options`
---
+-- Table: attempt_answer_options
 
 DROP TABLE IF EXISTS `attempt_answer_options`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -74,9 +60,7 @@ CREATE TABLE `attempt_answer_options` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `attempt_answer_options`
---
+-- Data: attempt_answer_options
 
 LOCK TABLES `attempt_answer_options` WRITE;
 /*!40000 ALTER TABLE `attempt_answer_options` DISABLE KEYS */;
@@ -84,9 +68,7 @@ INSERT INTO `attempt_answer_options` VALUES (61,45),(88,45),(103,50),(103,52),(3
 /*!40000 ALTER TABLE `attempt_answer_options` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `attempt_answers`
---
+-- Table: attempt_answers
 
 DROP TABLE IF EXISTS `attempt_answers`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -107,9 +89,7 @@ CREATE TABLE `attempt_answers` (
 ) ENGINE=InnoDB AUTO_INCREMENT=106 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `attempt_answers`
---
+-- Data: attempt_answers
 
 LOCK TABLES `attempt_answers` WRITE;
 /*!40000 ALTER TABLE `attempt_answers` DISABLE KEYS */;
@@ -117,9 +97,7 @@ INSERT INTO `attempt_answers` VALUES (31,5,21,NULL,NULL,NULL,1.00),(32,5,22,6.00
 /*!40000 ALTER TABLE `attempt_answers` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `attempts`
---
+-- Table: attempts
 
 DROP TABLE IF EXISTS `attempts`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -138,9 +116,7 @@ CREATE TABLE `attempts` (
 ) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `attempts`
---
+-- Data: attempts
 
 LOCK TABLES `attempts` WRITE;
 /*!40000 ALTER TABLE `attempts` DISABLE KEYS */;
@@ -148,9 +124,7 @@ INSERT INTO `attempts` VALUES (5,6,4,100.00,'2026-10-31 05:55:27'),(6,13,4,55.17
 /*!40000 ALTER TABLE `attempts` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `equipment`
---
+-- Table: equipment
 
 DROP TABLE IF EXISTS `equipment`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -170,9 +144,7 @@ CREATE TABLE `equipment` (
 ) ENGINE=InnoDB AUTO_INCREMENT=271 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `equipment`
---
+-- Data: equipment
 
 LOCK TABLES `equipment` WRITE;
 /*!40000 ALTER TABLE `equipment` DISABLE KEYS */;
@@ -180,9 +152,7 @@ INSERT INTO `equipment` VALUES (1,'Active 2 Square','gps_watches',799.00,'Amazfi
 /*!40000 ALTER TABLE `equipment` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `equipment_attributes`
---
+-- Table: equipment_attributes
 
 DROP TABLE IF EXISTS `equipment_attributes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -198,9 +168,7 @@ CREATE TABLE `equipment_attributes` (
 ) ENGINE=InnoDB AUTO_INCREMENT=2303 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `equipment_attributes`
---
+-- Data: equipment_attributes
 
 LOCK TABLES `equipment_attributes` WRITE;
 /*!40000 ALTER TABLE `equipment_attributes` DISABLE KEYS */;
@@ -208,9 +176,7 @@ INSERT INTO `equipment_attributes` VALUES (1,1,'source_url','https://amazfit.com
 /*!40000 ALTER TABLE `equipment_attributes` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `equipment_offers`
---
+-- Table: equipment_offers
 
 DROP TABLE IF EXISTS `equipment_offers`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -226,9 +192,7 @@ CREATE TABLE `equipment_offers` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `equipment_offers`
---
+-- Data: equipment_offers
 
 LOCK TABLES `equipment_offers` WRITE;
 /*!40000 ALTER TABLE `equipment_offers` DISABLE KEYS */;
@@ -236,9 +200,7 @@ INSERT INTO `equipment_offers` VALUES (1,'Amazfit Malaysia','https://amazfit.com
 /*!40000 ALTER TABLE `equipment_offers` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `equipment_recommendations`
---
+-- Table: equipment_recommendations
 
 DROP TABLE IF EXISTS `equipment_recommendations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -256,9 +218,7 @@ CREATE TABLE `equipment_recommendations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `equipment_recommendations`
---
+-- Data: equipment_recommendations
 
 LOCK TABLES `equipment_recommendations` WRITE;
 /*!40000 ALTER TABLE `equipment_recommendations` DISABLE KEYS */;
@@ -266,9 +226,7 @@ INSERT INTO `equipment_recommendations` VALUES (98,4,1),(58,4,2),(70,4,3),(56,4,
 /*!40000 ALTER TABLE `equipment_recommendations` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `equipment_submissions`
---
+-- Table: equipment_submissions
 
 DROP TABLE IF EXISTS `equipment_submissions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -288,9 +246,7 @@ CREATE TABLE `equipment_submissions` (
 ) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `equipment_submissions`
---
+-- Data: equipment_submissions
 
 LOCK TABLES `equipment_submissions` WRITE;
 /*!40000 ALTER TABLE `equipment_submissions` DISABLE KEYS */;
@@ -298,9 +254,7 @@ INSERT INTO `equipment_submissions` VALUES (1,4,15,'shoes','{\"surface\": \"trai
 /*!40000 ALTER TABLE `equipment_submissions` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `nutrition_plans`
---
+-- Table: nutrition_plans
 
 DROP TABLE IF EXISTS `nutrition_plans`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -324,9 +278,7 @@ CREATE TABLE `nutrition_plans` (
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `nutrition_plans`
---
+-- Data: nutrition_plans
 
 LOCK TABLES `nutrition_plans` WRITE;
 /*!40000 ALTER TABLE `nutrition_plans` DISABLE KEYS */;
@@ -334,9 +286,7 @@ INSERT INTO `nutrition_plans` VALUES (6,4,'2026-11-27 12:36:38','30 KM RACE',30.
 /*!40000 ALTER TABLE `nutrition_plans` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `options`
---
+-- Table: options
 
 DROP TABLE IF EXISTS `options`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -357,9 +307,7 @@ CREATE TABLE `options` (
 ) ENGINE=InnoDB AUTO_INCREMENT=414 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `options`
---
+-- Data: options
 
 LOCK TABLES `options` WRITE;
 /*!40000 ALTER TABLE `options` DISABLE KEYS */;
@@ -367,9 +315,7 @@ INSERT INTO `options` VALUES (44,15,'100 metres',0,1,NULL,NULL,NULL,NULL),(45,15
 /*!40000 ALTER TABLE `options` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `questions`
---
+-- Table: questions
 
 DROP TABLE IF EXISTS `questions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -395,9 +341,7 @@ CREATE TABLE `questions` (
 ) ENGINE=InnoDB AUTO_INCREMENT=143 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `questions`
---
+-- Data: questions
 
 LOCK TABLES `questions` WRITE;
 /*!40000 ALTER TABLE `questions` DISABLE KEYS */;
@@ -405,9 +349,7 @@ INSERT INTO `questions` VALUES (15,4,'How many metres are in one kilometre?','si
 /*!40000 ALTER TABLE `questions` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `quizzes`
---
+-- Table: quizzes
 
 DROP TABLE IF EXISTS `quizzes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -430,9 +372,7 @@ CREATE TABLE `quizzes` (
 ) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `quizzes`
---
+-- Data: quizzes
 
 LOCK TABLES `quizzes` WRITE;
 /*!40000 ALTER TABLE `quizzes` DISABLE KEYS */;
@@ -440,9 +380,7 @@ INSERT INTO `quizzes` VALUES (4,'Running basics','Test your knowledge of distanc
 /*!40000 ALTER TABLE `quizzes` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `user_equipment_status`
---
+-- Table: user_equipment_status
 
 DROP TABLE IF EXISTS `user_equipment_status`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -458,9 +396,7 @@ CREATE TABLE `user_equipment_status` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `user_equipment_status`
---
+-- Data: user_equipment_status
 
 LOCK TABLES `user_equipment_status` WRITE;
 /*!40000 ALTER TABLE `user_equipment_status` DISABLE KEYS */;
@@ -468,9 +404,7 @@ INSERT INTO `user_equipment_status` VALUES (4,'gps_watches',0,'2026-11-25 02:34:
 /*!40000 ALTER TABLE `user_equipment_status` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `users`
---
+-- Table: users
 
 DROP TABLE IF EXISTS `users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -488,9 +422,7 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `users`
---
+-- Data: users
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
@@ -506,5 +438,3 @@ UNLOCK TABLES;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-11-29 22:11:26
