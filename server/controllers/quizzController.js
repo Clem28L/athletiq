@@ -117,13 +117,13 @@ exports.getQuizById = async (req, res) => {
 
 exports.createQuiz = (req, res) => {
   // Get the quiz information from the request body
-  const { title, description, module, category } = req.body;
+  const { title, description, module, category = "" } = req.body;
 
   // Get the user ID from the authenticated user
   const userId = req.user.id_user;
 
   // Check if all required fields are provided
-  if (!title || !description || !module || !category) {
+  if (!title || !description || !module) {
     return res.status(400).json({ error: "All fields are required." });
   }
 
@@ -163,7 +163,6 @@ exports.updateQuiz = (req, res) => {
     !title ||
     !description ||
     !module ||
-    !category ||
     typeof published !== "boolean"
   ) {
     return res.status(400).json({ error: "All fields are required." });

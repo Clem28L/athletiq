@@ -12,7 +12,6 @@ const isEditMode = quizId !== undefined;
 // Form fields
 const title = ref("");
 const description = ref("");
-const type = ref("");
 const module = ref("");
 const category = ref("");
 const published = ref(false);
@@ -50,7 +49,6 @@ async function loadQuiz() {
     // Fill the form with existing values
     title.value = data.title;
     description.value = data.description;
-    type.value = data.type;
     module.value = data.module;
     category.value = data.category;
     published.value = Boolean(data.published);
@@ -69,9 +67,7 @@ async function handleSubmit() {
   if (
     !title.value ||
     !description.value ||
-    !type.value ||
-    !module.value ||
-    !category.value
+    !module.value
   ) {
     error.value = "All fields are required.";
     return;
@@ -98,7 +94,6 @@ async function handleSubmit() {
       body: JSON.stringify({
         title: title.value,
         description: description.value,
-        type: type.value,
         module: module.value,
         category: category.value,
         published: published.value,
@@ -167,17 +162,6 @@ onMounted(loadQuiz);
 
       <div class="form-row">
         <div class="form-group">
-          <label for="type">Type</label>
-          <select id="type" v-model="type">
-            <option value="" disabled>Select a type</option>
-            <option value="mcq">Multiple choice</option>
-            <option value="declarative">Knowledge check</option>
-            <option value="calculation">Calculation</option>
-            <option value="recommendation">Recommendation</option>
-          </select>
-        </div>
-
-        <div class="form-group">
           <label for="module">Module</label>
           <select id="module" v-model="module">
             <option value="" disabled>Select a module</option>
@@ -186,15 +170,6 @@ onMounted(loadQuiz);
             <option value="equipment">Equipment</option>
           </select>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label for="category">Category</label>
-        <input
-          id="category"
-          v-model="category"
-          placeholder="e.g. Mobility, hydration, shoes"
-        />
       </div>
 
       <div v-if="isEditMode" class="form-group checkbox-group">
